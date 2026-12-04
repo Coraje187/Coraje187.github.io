@@ -510,9 +510,9 @@
           : `<span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30">${p.status}</span>`;
 
         const action = p.isLive
-          ? `<a href="${p.url}" target="_blank" class="text-xs font-mono px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-semibold shadow-md shadow-cyan-950/50 inline-flex items-center gap-1.5 transition">${p.btnText || 'Launch &rarr;'}</a>`
+          ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-mono px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-semibold shadow-md shadow-cyan-950/50 inline-flex items-center gap-1.5 transition">${p.btnText || 'Launch &rarr;'}</a>`
           : p.url
-          ? `<a href="${p.url}" target="_blank" class="text-xs font-mono text-purple-400 hover:text-purple-300 hover:underline inline-flex items-center gap-1">Get It Free &rarr;</a>`
+          ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-purple-400 hover:text-purple-300 hover:underline inline-flex items-center gap-1">${p.btnText || 'Get It Free &rarr;'}</a>`
           : `<span class="text-xs font-mono text-slate-500">Coming Soon</span>`;
 
         return `
@@ -541,11 +541,15 @@
       renderProjects(type);
     }
 
-    function copyCmd(text) {
-      navigator.clipboard.writeText(text);
-      const toast = document.getElementById('toast');
-      toast.classList.remove('opacity-0');
-      setTimeout(() => toast.classList.add('opacity-0'), 2200);
+    async function copyCmd(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const toast = document.getElementById('toast');
+        toast.classList.remove('opacity-0');
+        setTimeout(() => toast.classList.add('opacity-0'), 2200);
+      } catch (err) {
+        console.warn('Clipboard copy failed:', err);
+      }
     }
 
     renderProjects();
